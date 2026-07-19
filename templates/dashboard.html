@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ESDTS System Architecture Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        .card { border-radius: 12px; border: none; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .stats-val { font-size: 2rem; font-weight: bold; }
+    </style>
+</head>
+<body class="bg-light">
+    <div class="container mt-4">
+        <div class="d-flex justify-content-between align-items-center">
+            <h2>Smart Contract & Crypto Dashboard</h2>
+            <a href="/generate-sample" class="btn btn-outline-secondary">Download Sample Dataset</a>
+        </div>
+        <hr>
+        
+        <div class="row mb-4">
+            <div class="col-md-12">
+                <div class="card p-4">
+                    <h5>Data Registry & Algorithmic Analysis</h5>
+                    <form action="/upload" method="post" enctype="multipart/form-data" class="row g-3 align-items-center">
+                        <div class="col-auto">
+                            <label for="file" class="form-label">Upload Dataset (CSV)</label>
+                            <input type="file" name="file" id="file" class="form-control" required>
+                        </div>
+                        <div class="col-auto">
+                            <button type="submit" class="btn btn-primary mt-4">Apply ZK-Algorithms</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <div class="card text-white bg-primary">
+                    <div class="card-body">
+                        <h6 class="card-title">Trade Engine Status</h6>
+                        <div class="stats-val">Active</div>
+                        <p class="mb-0">Trades: <span id="trade-count">12</span></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-white bg-success">
+                    <div class="card-body">
+                        <h6 class="card-title">ZK Verifier Quality</h6>
+                        <div class="stats-val">99.8%</div>
+                        <p class="mb-0">Integrity: Verified</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-white bg-dark">
+                    <div class="card-body">
+                        <h6 class="card-title">Reputation Alpha</h6>
+                        <div class="stats-val">50.0</div>
+                        <p class="mb-0">Threshold Level</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card p-3 mb-4">
+                    <h5>Weekly Trade Volume (TradeEngine)</h5>
+                    <canvas id="tradeChart"></canvas>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card p-3 mb-4">
+                    <h5>Reputation Scores (ReputationLedger)</h5>
+                    <canvas id="reputationChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data passed from Flask Backend
+        const reportData = {{ data | tojson }};
+
+        // Trade Volume Chart
+        const ctx1 = document.getElementById('tradeChart').getContext('2d');
+        new Chart(ctx1, {
+            type: 'line',
+            data: {
+                labels: reportData.labels,
+                datasets: [{
+                    label: 'Trades Completed',
+                    data: reportData.trade_volumes,
+                    borderColor: 'rgb(75, 192, 192)',
+                    backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                    fill: true,
+                    tension: 0.3
+                }]
+            }
+        });
+
+        // Reputation Chart
+        const ctx2 = document.getElementById('reputationChart').getContext('2d');
+        new Chart(ctx2, {
+            type: 'bar',
+            data: {
+                labels: ['User A', 'User B', 'User C', 'User D'],
+                datasets: [{
+                    label: 'Alpha Score',
+                    data: reportData.reputation_scores || [95, 70, 85, 60],
+                    backgroundColor: 'rgba(54, 162, 235, 0.7)',
+                    borderRadius: 5
+                }]
+            },
+            options: {
+                scales: {
+                    y: { beginAtZero: true, max: 100 }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
