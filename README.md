@@ -100,9 +100,9 @@ python app.py
 
 ## 👩‍💻 Author
 
-**Gayathri Vijay Kumar**
+**Muppala Gayathir**
 
-B.Tech CSE (Cyber Security)
+B.Tech CSC (Cyber Security)
 
 ---
 
