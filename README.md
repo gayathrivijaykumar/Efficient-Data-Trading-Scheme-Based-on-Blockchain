@@ -1,6 +1,6 @@
 # Efficient Data Trading Scheme Based on Blockchain
 
-A blockchain-based secure data trading platform that enables transparent, decentralized, and tamper-proof data exchange using blockchain technology. The system ensures secure data sharing, ownership verification, and reliable transactions while maintaining data privacy and integrity.
+ Efficient Data Trading Scheme Based on Blockchain is a secure and decentralized platform that enables trusted data exchange using blockchain technology. The system ensures data integrity, ownership verification, secure transactions, and transparency while preserving user privacy.
 
 ---
 
@@ -56,8 +56,15 @@ Efficient-Data-Trading-Scheme-Based-on-Blockchain/
 ├── requirements.txt
 ├── README.md
 └── setup.py
-```
+---
 
+## 🔑 Key Highlights
+
+- Secure authentication system
+- Transparent blockchain-based transaction records
+- User-friendly web interface
+- Efficient data sharing and ownership verification
+- Scalable architecture for future enhancements
 ---
 
 ## 🚀 Installation
@@ -102,8 +109,15 @@ python app.py
 
 **Muppala Gayathri**
 
-B.Tech CSC (Cyber Security)
+B.Tech Computer Science & Engineering with a specialization in Cyber Security
 
 ---
+## 📄 License
 
-## ⭐ If you found this project useful, consider giving it a Star.
+This project is developed for educational and academic purposes.
+
+## ⭐ Support
+
+If you found this project useful, consider giving it a ⭐ on GitHub.
+
+Thank you for visiting this repository!
