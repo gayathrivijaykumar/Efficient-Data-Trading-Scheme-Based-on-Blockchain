@@ -100,7 +100,7 @@ python app.py
 
 ## 👩‍💻 Author
 
-**Muppala Gayathir**
+**Muppala Gayathri**
 
 B.Tech CSC (Cyber Security)
 
